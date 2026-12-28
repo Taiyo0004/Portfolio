@@ -1,0 +1,458 @@
+/* ==========================================================
+   chatbot.css: dark-theme handcrafted floating chatbot
+   matching the locker / lined-paper / dymo-label aesthetic.
+   Responsive with dvh + safe-area support on mobile.
+   ========================================================== */
+
+.pbot-root {
+  position: fixed;
+  right: 1.35rem;
+  bottom: calc(1.35rem + env(safe-area-inset-bottom, 0px));
+  z-index: 950;
+  font-family: var(--font-body);
+}
+
+/* ---------- Floating launcher button ---------- */
+.pbot-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1.05rem 0.55rem 0.65rem;
+  border: 2.5px solid rgba(240, 200, 105, 0.85);
+  border-radius: 999px;
+  background: #181e25;
+  color: #f4f4f2;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.35),
+    0 14px 30px -8px rgba(0, 0, 0, 0.85);
+  transform: rotate(-2deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pbot-fab:hover,
+.pbot-fab:focus-visible {
+  background: #222b35;
+  border-color: var(--gold);
+  transform: translateY(-3px) rotate(0deg) scale(1.03);
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.35),
+    0 18px 34px -8px rgba(0, 0, 0, 0.9);
+}
+
+.pbot-fab:active {
+  transform: translateY(1px) rotate(0deg) scale(0.96);
+}
+
+.pbot-fab__avatar-wrap {
+  position: relative;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: #2b3440;
+  border: 2px solid var(--gold);
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.pbot-fab__avatar {
+  width: 1.65rem;
+  height: 1.65rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border-radius: 50%;
+}
+
+.pbot-dot {
+  width: 0.58rem;
+  height: 0.58rem;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 2px #181e25, 0 0 10px rgba(74, 222, 128, 0.9);
+}
+
+.pbot-fab__avatar-wrap .pbot-dot {
+  position: absolute;
+  right: -0.1rem;
+  bottom: -0.1rem;
+}
+
+/* ---------- Chat panel ---------- */
+.pbot-panel {
+  position: fixed;
+  right: 1.35rem;
+  bottom: calc(5.3rem + env(safe-area-inset-bottom, 0px));
+  width: min(24.5rem, calc(100vw - 1.5rem));
+  height: min(33.5rem, calc(100dvh - 7rem - env(safe-area-inset-bottom, 0px)));
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 2px solid var(--steel-light);
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.4),
+    0 28px 56px -12px rgba(0, 0, 0, 0.9);
+  overflow: visible;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pbot-panel.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Masking tape strip on top of the chat panel */
+.pbot-panel::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  translate: -50% 0;
+  rotate: -2deg;
+  width: 5.5rem;
+  height: 1.15rem;
+  background: var(--tape);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Header (dark locker interior) ---------- */
+.pbot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem 0.8rem;
+  background: radial-gradient(ellipse at 50% 0%, #2a333e 0%, #14191f 78%);
+  color: #f4f4f2;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 2px solid var(--steel-dark);
+}
+
+.pbot-header__id {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.pbot-header__avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0.15rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid var(--gold);
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.pbot-header__title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1.05;
+  color: var(--gold);
+}
+
+.pbot-header__sub {
+  margin: 0.12rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: #b7c2cc;
+}
+
+.pbot-header__sub .pbot-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+}
+
+.pbot-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.pbot-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  background: var(--dymo);
+  color: #f4f4f2;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pbot-icon-btn:hover {
+  background: #27303a;
+}
+
+.pbot-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.pbot-icon-btn--close {
+  width: 2rem;
+  padding: 0;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.pbot-icon-btn--close:hover {
+  background: var(--dymo-active);
+}
+
+/* ---------- Messages area (dark lined notebook paper) ---------- */
+.pbot-messages {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem 0.95rem 1rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, transparent 1.15rem, var(--paper-margin) 1.15rem, var(--paper-margin) calc(1.15rem + 1.5px), transparent calc(1.15rem + 1.5px)),
+    linear-gradient(transparent calc(1.65rem - 1px), var(--paper-line) 0);
+  background-size: 100% 100%, 100% 1.65rem;
+  background-attachment: local;
+}
+
+.pbot-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pbot-messages::-webkit-scrollbar-thumb {
+  background: var(--steel-light);
+  border-radius: 99px;
+}
+
+/* ---------- Message bubbles ---------- */
+.pbot-msg {
+  max-width: 88%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: pbot-pop 0.18s ease-out;
+}
+
+@keyframes pbot-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pbot-msg--bot {
+  align-self: flex-start;
+  background: #252d36;
+  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3.5px solid var(--gold);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.pbot-msg--user {
+  align-self: flex-end;
+  background: #f0cf75;
+  color: var(--ink-dark);
+  font-weight: 500;
+  border: 1px solid rgba(240, 200, 105, 0.6);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  transform: rotate(0.35deg);
+}
+
+.pbot-msg--error {
+  align-self: flex-start;
+  background: #381c20;
+  color: #fecaca;
+  border: 1px solid rgba(200, 62, 67, 0.45);
+  border-left: 3.5px solid var(--dymo-active);
+}
+
+/* ---------- Starter prompt chips ---------- */
+.pbot-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.1rem;
+}
+
+.pbot-chip {
+  border: 1px solid rgba(240, 200, 105, 0.32);
+  border-radius: 6px;
+  background: #232b34;
+  color: #f3e2b3;
+  padding: 0.36rem 0.65rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pbot-chip:hover {
+  background: #2d3743;
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.pbot-chip:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Typing indicator ---------- */
+.pbot-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.95rem;
+}
+
+.pbot-typing span {
+  width: 0.46rem;
+  height: 0.46rem;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pbot-bounce 1.05s infinite ease-in-out;
+}
+
+.pbot-typing span:nth-child(2) { animation-delay: 0.16s; }
+.pbot-typing span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes pbot-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ---------- Input bar ---------- */
+.pbot-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  background: #151a20;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0 0 8px 8px;
+}
+
+.pbot-input {
+  flex: 1;
+  min-height: 2.4rem;
+  max-height: 6.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--steel-light);
+  border-radius: 6px;
+  background: #202730;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.pbot-input::placeholder {
+  color: var(--ink-soft);
+}
+
+.pbot-input:focus {
+  border-color: var(--gold);
+}
+
+.pbot-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pbot-send {
+  height: 2.4rem;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  background: var(--dymo);
+  color: #f4f4f2;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: background 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pbot-send:hover:not(:disabled) {
+  background: var(--dymo-active);
+}
+
+.pbot-send:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+
+.pbot-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 540px) {
+  .pbot-root {
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .pbot-fab {
+    padding: 0.48rem 0.9rem 0.48rem 0.55rem;
+    font-size: 0.82rem;
+  }
+  .pbot-panel {
+    right: 0.75rem;
+    bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 1.5rem);
+    height: min(32rem, calc(100dvh - 5.6rem - env(safe-area-inset-bottom, 0px)));
+  }
+  /* 16px prevents iOS Safari from auto-zooming when focusing the input */
+  .pbot-input {
+    font-size: 16px;
+  }
+}

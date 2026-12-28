@@ -1,32 +1,37 @@
 /* ==========================================================
-   base.css: colours, fonts, spacing, resets.
+   base.css: dark-theme colours, fonts, spacing, resets.
    Re-theme the whole site by editing the variables below.
    ========================================================== */
 @import url("https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;800&family=Kalam:wght@400;700&display=swap");
 
 :root {
-  /* Hallway */
-  --wall: #d3ddd2;
-  --wall-trim: #b4c3b3;
-  --floor: #7d837b;
+  color-scheme: dark;
 
-  /* Locker steel */
-  --steel: #7f8b93;
-  --steel-light: #a9b3b9;
-  --steel-dark: #56616a;
-  --inside: #30363c;
+  /* Hallway (nocturnal slate) */
+  --wall: #13181e;
+  --wall-trim: #202833;
+  --floor: #0c1014;
 
-  /* Ink and paper */
-  --ink: #1e2427;
-  --ink-soft: #4a5358;
-  --gold: #e0bb5f;
-  --paper: #fbfaf5;
-  --paper-line: #c9dbe6;
-  --manila: #e8cf96;
-  --tape: rgba(236, 226, 186, 0.85);
-  --dymo: #1b1d1f;
-  --dymo-active: #b3282d;
-  --focus: #1f6feb;
+  /* Locker steel (dark brushed gunmetal) */
+  --steel: #2c3540;
+  --steel-light: #414e5c;
+  --steel-dark: #1a2027;
+  --inside: #12161b;
+
+  /* Ink and dark stationery */
+  --ink: #e8edf2;
+  --ink-soft: #9aa7b4;
+  --ink-dark: #1a2024;
+  --gold: #f0c869;
+  --paper: #1b2128;
+  --paper-line: rgba(140, 175, 205, 0.14);
+  --paper-margin: rgba(232, 118, 128, 0.36);
+  --manila: #212831;
+  --manila-border: rgba(240, 200, 105, 0.2);
+  --tape: rgba(240, 200, 105, 0.26);
+  --dymo: #0d1014;
+  --dymo-active: #c83e43;
+  --focus: #58a6ff;
 
   /* Type */
   --font-body: "Chivo", "Segoe UI", system-ui, sans-serif;
@@ -34,9 +39,9 @@
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
-  --step-2: 1.6rem;
-  --step-3: 2.2rem;
-  --step-4: clamp(2.6rem, 6vw, 4rem);
+  --step-2: clamp(1.35rem, 2.5vw, 1.6rem);
+  --step-3: clamp(1.8rem, 3.5vw, 2.2rem);
+  --step-4: clamp(2.35rem, 6vw, 4rem);
 
   /* Space */
   --space-xs: 0.5rem;
@@ -45,20 +50,27 @@
   --space-l: 2.5rem;
   --space-xl: 4rem;
 
-  --shadow-lift: 0 2px 0 rgba(0, 0, 0, 0.08), 0 8px 18px -8px rgba(30, 36, 39, 0.45);
+  --shadow-lift: 0 2px 0 rgba(0, 0, 0, 0.35), 0 12px 26px -10px rgba(0, 0, 0, 0.75);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   font-family: var(--font-body);
   font-size: var(--step-0);
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink);
+  overflow-x: hidden;
   /* wall, chair rail, floor */
   background: linear-gradient(
     to bottom,
@@ -88,9 +100,13 @@ h1, h2, h3 { text-wrap: balance; }
   white-space: nowrap;
 }
 
+/* Tone down large decorative motion while keeping small UI feedback alive
+   (prevents mobile Battery Saver from freezing chat typing dots & taps) */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html { scroll-behavior: auto; }
+  .locker__lamp,
+  a.sticker:hover,
+  a.sticker:focus-visible {
     animation: none !important;
-    transition: none !important;
   }
 }

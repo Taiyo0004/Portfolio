@@ -1,11 +1,12 @@
 /* ==========================================================
    layout.css: header, nav, page shell, footer, home locker.
+   Responsive across mobile, tablet, and desktop.
    ========================================================== */
 
 /* ---------- Header + nav ---------- */
 .site-header {
   width: 100%;
-  max-width: 70rem;
+  max-width: 72rem;
   margin: 0 auto;
   padding: var(--space-m) var(--space-m) 0;
   display: flex;
@@ -19,7 +20,9 @@
   font-family: var(--font-hand);
   font-weight: 700;
   font-size: var(--step-2);
+  color: var(--gold);
   text-decoration: none;
+  letter-spacing: 0.01em;
 }
 
 .site-nav ul {
@@ -28,42 +31,59 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 /* Label-maker tape: used for nav, buttons and filters */
 .dymo {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
   font-family: var(--font-body);
   font-weight: 800;
   font-size: var(--step--1);
   letter-spacing: 0.08em;
   color: #f4f4f2;
   background: var(--dymo);
-  padding: 0.35rem 0.85rem;
-  border-radius: 2px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
   text-decoration: none;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25), 0 -1px 0 rgba(0, 0, 0, 0.6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow-lift);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.12), 0 -1px 0 rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--shadow-lift);
   transform: rotate(var(--tilt, 0deg));
   cursor: pointer;
+  transition: background 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.dymo:hover { background: #33373b; }
-.dymo[aria-current="page"] { background: var(--dymo-active); }
+.dymo:hover {
+  background: #232a33;
+  border-color: rgba(240, 200, 105, 0.4);
+  transform: translateY(-2px) rotate(var(--tilt, 0deg));
+}
+.dymo:active {
+  transform: translateY(1px) scale(0.97);
+}
+.dymo[aria-current="page"] {
+  background: var(--dymo-active);
+  border-color: rgba(255, 255, 255, 0.25);
+}
 
 /* ---------- Page shell ---------- */
 main {
   flex: 1;
   width: 100%;
-  max-width: 70rem;
+  max-width: 72rem;
   margin: 0 auto;
-  padding: var(--space-l) var(--space-m) var(--space-xl);
+  padding: var(--space-l) var(--space-m) calc(var(--space-xl) + 1rem);
 }
 
 .page-title {
   font-family: var(--font-hand);
   font-size: var(--step-4);
   line-height: 1.05;
+  color: var(--gold);
   margin: 0 0 var(--space-xs);
 }
 
@@ -81,7 +101,7 @@ main {
   justify-content: center;
   padding: var(--space-s) var(--space-m);
   font-size: var(--step--1);
-  color: #eef0ec;
+  color: var(--ink-soft);
   text-align: center;
 }
 
@@ -89,7 +109,7 @@ main {
 .locker {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  max-width: 58rem;
+  max-width: 60rem;
   margin: 0 auto;
   perspective: 1400px;
 }
@@ -97,8 +117,9 @@ main {
 .locker__body {
   background: var(--steel);
   padding: 1.1rem;
-  border-radius: 6px 0 0 6px;
-  box-shadow: inset 0 0 0 1px var(--steel-dark), 0 24px 40px -22px rgba(0, 0, 0, 0.55);
+  border-radius: 8px 0 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px var(--steel-dark), 0 28px 50px -22px rgba(0, 0, 0, 0.85);
 }
 
 .locker__inside {
@@ -107,13 +128,13 @@ main {
   display: flex;
   flex-direction: column;
   gap: var(--space-m);
-  padding: 3.25rem 1.5rem 1.25rem;
-  border-radius: 3px;
-  background: radial-gradient(ellipse at 50% 0%, #4d555d 0%, var(--inside) 62%);
-  box-shadow: inset 0 10px 22px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #22272c;
+  padding: 3.25rem 1.5rem 1.35rem;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 0%, #2b333d 0%, var(--inside) 65%);
+  box-shadow: inset 0 12px 28px rgba(0, 0, 0, 0.75), inset 0 0 0 2px #0b0e12;
 }
 
-/* The one animated moment: the lamp flickers on */
+/* Warm glowing locker lamp in the dark */
 .locker__lamp {
   position: absolute;
   top: 0.9rem;
@@ -122,9 +143,11 @@ main {
   width: 45%;
   height: 0.55rem;
   border-radius: 99px;
-  background: #fff8e1;
-  box-shadow: 0 0 18px 4px rgba(255, 236, 170, 0.55), 0 40px 90px 40px rgba(255, 236, 170, 0.1);
-  animation: lamp-on 1.3s ease-out 0.3s both;
+  background: #fff6d6;
+  box-shadow:
+    0 0 20px 6px rgba(240, 200, 105, 0.65),
+    0 44px 110px 44px rgba(240, 200, 105, 0.16);
+  animation: lamp-on 1.3s ease-out 0.25s both;
 }
 @keyframes lamp-on {
   0%   { opacity: 0.05; }
@@ -142,9 +165,11 @@ main {
   align-items: end;
   gap: 1.25rem;
   padding: 1.5rem;
-  color: #e9e6dc;
-  background: #3b4147 radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.07), transparent 60%);
-  box-shadow: 0 12px 22px -10px rgba(0, 0, 0, 0.75);
+  color: #edf1f5;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  background: #1d232b radial-gradient(circle at 30% 20%, rgba(240, 200, 105, 0.09), transparent 62%);
+  box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.85);
 }
 .poster::before,
 .poster::after {
@@ -152,14 +177,15 @@ main {
   position: absolute;
   top: -0.55rem;
   width: 4.5rem;
-  height: 1.3rem;
+  height: 1.25rem;
   background: var(--tape);
 }
 .poster::before { left: -1rem; rotate: -35deg; }
 .poster::after  { right: -1rem; rotate: 35deg; }
 
 .poster__avatar {
-  width: clamp(7rem, 18vw, 11rem);
+  width: clamp(6.75rem, 16vw, 10.5rem);
+  height: auto;
   image-rendering: pixelated;
 }
 
@@ -176,8 +202,8 @@ main {
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
 }
-.poster__role { font-size: var(--step-2); line-height: 1.2; margin: 0.4rem 0 0.8rem; }
-.poster__note { margin: 0; max-width: 34ch; color: #cfd3d4; }
+.poster__role { font-size: var(--step-2); line-height: 1.2; margin: 0.45rem 0 0.75rem; color: #f4f6f8; }
+.poster__note { margin: 0; max-width: 36ch; color: #b7c2cc; }
 
 .locker__shelf {
   margin-top: auto;
@@ -194,16 +220,19 @@ main {
   flex-direction: column;
   gap: var(--space-m);
   padding: 2rem 2.75rem 2rem 1.5rem;
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 8px 8px 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 0;
   background: linear-gradient(90deg, var(--steel-dark) 0 3%, var(--steel) 12%, var(--steel-light) 85%, var(--steel) 100%);
-  box-shadow: -10px 22px 40px -22px rgba(0, 0, 0, 0.6);
+  box-shadow: -10px 26px 46px -22px rgba(0, 0, 0, 0.85);
   transform-origin: left center;
-  transform: rotateY(-22deg);
+  transform: rotateY(-20deg);
 }
 
 .locker__door-title {
   font-family: var(--font-hand);
   font-size: var(--step-1);
+  color: #f3f6f9;
   margin: 0;
 }
 
@@ -215,7 +244,7 @@ main {
   height: 3.5rem;
   border-radius: 4px;
   background: linear-gradient(var(--steel-light), var(--steel-dark));
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
 .vents {
@@ -227,15 +256,76 @@ main {
 .vents span {
   height: 0.6rem;
   border-radius: 99px;
-  background: var(--steel-dark);
-  box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: #10151a;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-@media (max-width: 720px) {
-  .locker { grid-template-columns: 1fr; }
-  .locker__body { border-radius: 6px 6px 0 0; }
-  .locker__inside { min-height: 0; }
-  .poster { grid-template-columns: 1fr; }
-  .locker__door { transform: none; border-radius: 0 0 6px 6px; }
-  .vents { display: none; }
+/* ---------- Tablet breakpoint ---------- */
+@media (max-width: 960px) {
+  .locker {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .locker__door {
+    transform: rotateY(-10deg);
+    padding: 1.65rem 2.2rem 1.65rem 1.25rem;
+  }
+  .locker__inside {
+    min-height: 30rem;
+    padding: 3rem 1.25rem 1.25rem;
+  }
+}
+
+/* ---------- Mobile breakpoint ---------- */
+@media (max-width: 740px) {
+  .site-header {
+    padding: var(--space-s) var(--space-s) 0;
+    justify-content: center;
+    text-align: center;
+  }
+  .site-nav ul {
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .dymo {
+    padding: 0.38rem 0.72rem;
+    font-size: 0.82rem;
+  }
+  main {
+    padding: var(--space-m) var(--space-s) calc(var(--space-xl) + 1.5rem);
+  }
+  .locker {
+    grid-template-columns: 1fr;
+    perspective: none;
+  }
+  .locker__body {
+    border-radius: 8px 8px 0 0;
+    padding: 0.85rem;
+  }
+  .locker__inside {
+    min-height: 0;
+    padding: 2.6rem 1rem 1.1rem;
+  }
+  .poster {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 1.25rem 1rem;
+  }
+  .poster__note {
+    margin: 0 auto;
+  }
+  .locker__shelf {
+    justify-content: center;
+  }
+  .locker__door {
+    transform: none;
+    border-radius: 0 0 8px 8px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 0;
+    padding: 1.35rem 1.15rem 1.5rem;
+  }
+  .locker__handle,
+  .vents {
+    display: none;
+  }
 }

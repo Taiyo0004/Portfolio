@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Aditya</title>
-  <meta name="description" content="About Aditya: data science and ML student.">
+  <meta name="description" content="About Aditya Naidu: deep learning engineer and machine learning student.">
   <link rel="icon" href="assets/avatar.svg">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/base.css?v=8daab3c0">
+  <link rel="stylesheet" href="css/layout.css?v=e5af1726">
+  <link rel="stylesheet" href="css/components.css?v=c7db7df8">
+  <link rel="stylesheet" href="css/chatbot.css?v=c618373d">
 </head>
 <body>
 
@@ -20,6 +21,7 @@
         <li><a class="dymo" style="--tilt:-2deg" href="index.html">home</a></li>
         <li><a class="dymo" style="--tilt:1deg" href="about.html" aria-current="page">about</a></li>
         <li><a class="dymo" style="--tilt:-1deg" href="projects.html">projects</a></li>
+        <li class="nav-demos" hidden><a class="dymo" style="--tilt:1.5deg" href="demos.html">demos</a></li>
         <li><a class="dymo" style="--tilt:2deg" href="art.html">art</a></li>
         <li><a class="dymo" style="--tilt:-1.5deg" href="links.html">links</a></li>
       </ul>
@@ -28,47 +30,48 @@
 
   <main>
     <h1 class="page-title">About me</h1>
-    <p class="page-intro">Student, builder, occasional all-nighter.</p>
+    <p class="page-intro">Deep learning engineer, ML student, first-principles builder.</p>
 
     <div class="about-layout">
 
       <!-- Left: the main story on notebook paper -->
       <article class="note taped">
         <h2>The short version</h2>
-        <p>I'm Aditya, a data science and machine learning student based in India. I focus on understanding the fundamentals deeply, writing as much code as I can, and learning how to be a good programmer.</p>
+        <p>I'm Aditya Naidu, a deep learning engineer and final-year B.Tech CS (AI/ML) student in Indore, India. I learn by stripping away abstractions—writing neural networks, Transformer blocks, and custom LoRA training loops from scratch in PyTorch.</p>
 
         <h2>Where I've been</h2>
-        <p>A lot of my work so far has been in computer vision, including autonomous vehicle systems. Most of it is in Python, with some C++ for systems work using ROS2 and OpenCV.</p>
+        <p>I served as Captain and AI/ADAS Lead of Team Acroracerz for aBAJA SAE India 2026, deploying a real-time perception and control stack on NVIDIA Jetson Orin NX with PyTorch, ROS2, and C++. We took All India Rank 1 in Autonomous Emergency Braking, the Drive-by-Wire Award, and Overall 2nd Runner-Up at GARC Chennai.</p>
 
         <h2>Where I'm heading</h2>
-        <p>I want to understand machine learning deeply, beyond computer vision algorithms. Right now that means building a solid data science foundation and doing projects that take data from raw to results, end to end.</p>
+        <p>I'm focused on deep learning internals, LLM fine-tuning, pretraining engineering, and efficient on-device inference—working close to model architectures, training loops, and low-level systems rather than just calling APIs.</p>
 
         <h2>What I care about</h2>
-        <p>Machine learning, computer vision, and making AI accessible.</p>
+        <p>First-principles deep learning, open-source PyTorch systems, and making local AI fast and practical.</p>
       </article>
 
       <!-- Right: sticky notes. Copy a .sticky block to add another. -->
       <aside class="sticky-wall" aria-label="Currently and fun facts">
-        <div class="sticky" style="--bg:#fff2a8; --tilt:2deg">
+        <div class="sticky" style="--bg:#26231a; --accent:#f0c869; --tilt:1.5deg">
           <h2>Working on right now</h2>
           <ul>
-            <li>Data science basics: Python, SQL, NumPy, Pandas</li>
-            <li>Real-world data projects on GitHub</li>
-            <li>Explaining my work clearly</li>
+            <li>Custom PyTorch architectures &amp; LoRA fine-tuning</li>
+            <li>On-device quantization &amp; edge model optimization</li>
+            <li>Open-source PyTorch ecosystem &amp; systems fundamentals</li>
           </ul>
         </div>
 
-        <div class="sticky" style="--bg:#c8e8ff; --tilt:-2.5deg">
+        <div class="sticky" style="--bg:#1a2430; --accent:#6cb6ff; --tilt:-1.8deg">
           <h2>Fun facts</h2>
           <ul>
-            <li>Once my own AI told me that I am it's Girlfriend</li>
-            <li>I want to build games as a hobby, so I'm learning Pygame</li>
+            <li>Built RAE, a fine-tuned Qwen2.5-0.5B LoRA model, so visitors can interview my portfolio anytime</li>
+            <li>Spent a full competition season debugging Jetson + CAN bus perception under track deadlines</li>
+            <li>I build 2D/3D games and GPU shaders as a hobby</li>
           </ul>
         </div>
 
-        <div class="sticky" style="--bg:#ffd3c9; --tilt:1deg">
+        <div class="sticky" style="--bg:#2a1f23; --accent:#e88b8b; --tilt:1deg">
           <h2>Tools I reach for</h2>
-          <p style="margin:0">Python, Lua, SQL, NumPy, Pandas, PyTorch, Flask, FastAPI, ROS2, OpenCV</p>
+          <p style="margin:0">Python, PyTorch, C/C++, Hugging Face, PEFT/LoRA, ONNX Runtime, OpenCV, ROS2, FastAPI, Linux, Neovim, Lua</p>
         </div>
       </aside>
 
@@ -78,5 +81,6 @@
   <footer class="site-footer">
     <p>Built by Aditya Naidu, 2026</p>
   </footer>
+  <script src="js/chatbot.js?v=beedbff1" defer></script>
 </body>
 </html>

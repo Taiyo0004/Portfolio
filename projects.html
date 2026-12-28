@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Aditya</title>
-  <meta name="description" content="Data science, computer vision and game projects by Aditya.">
+  <meta name="description" content="Deep learning, LLM, computer vision, and AI systems projects by Aditya Naidu.">
   <link rel="icon" href="assets/avatar.svg">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/base.css?v=8daab3c0">
+  <link rel="stylesheet" href="css/layout.css?v=e5af1726">
+  <link rel="stylesheet" href="css/components.css?v=c7db7df8">
+  <link rel="stylesheet" href="css/chatbot.css?v=c618373d">
 </head>
 <body>
 
@@ -20,6 +21,7 @@
         <li><a class="dymo" style="--tilt:-2deg" href="index.html">home</a></li>
         <li><a class="dymo" style="--tilt:1deg" href="about.html">about</a></li>
         <li><a class="dymo" style="--tilt:-1deg" href="projects.html" aria-current="page">projects</a></li>
+        <li class="nav-demos" hidden><a class="dymo" style="--tilt:1.5deg" href="demos.html">demos</a></li>
         <li><a class="dymo" style="--tilt:2deg" href="art.html">art</a></li>
         <li><a class="dymo" style="--tilt:-1.5deg" href="links.html">links</a></li>
       </ul>
@@ -32,75 +34,150 @@
 
     <!-- Filter: the radio inputs must stay directly before .filter and .project-grid -->
     <input class="filter-input" type="radio" name="filter" id="f-all" checked>
-    <input class="filter-input" type="radio" name="filter" id="f-data">
+    <input class="filter-input" type="radio" name="filter" id="f-llm">
     <input class="filter-input" type="radio" name="filter" id="f-vision">
-    <input class="filter-input" type="radio" name="filter" id="f-games">
+    <input class="filter-input" type="radio" name="filter" id="f-systems">
 
     <div class="filter" role="group" aria-label="Filter projects">
       <label class="dymo" style="--tilt:-1deg" for="f-all">all</label>
-      <label class="dymo" style="--tilt:1deg" for="f-data">data science</label>
-      <label class="dymo" style="--tilt:-2deg" for="f-vision">vision + robotics</label>
-      <label class="dymo" style="--tilt:1.5deg" for="f-games">games</label>
+      <label class="dymo" style="--tilt:1deg" for="f-llm">llms + agents</label>
+      <label class="dymo" style="--tilt:-2deg" for="f-vision">vision + dl</label>
+      <label class="dymo" style="--tilt:1.5deg" for="f-systems">tools + systems</label>
     </div>
 
     <div class="project-grid">
 
       <!-- ====================================================
            PROJECT CARD TEMPLATE: copy from here...
-           data-category: data | vision | games (space-separated
-           if it fits more than one, e.g. "data vision")
+           data-category: llm | vision | systems (space-separated
+           if it fits more than one, e.g. "llm systems")
            ==================================================== -->
+      <article class="project-card" data-category="llm">
+        <span class="project-card__tab">LLMs + agents</span>
+        <h3>Multi-Head Agent</h3>
+        <p>Single frozen Qwen2.5-0.5B model with three role-specific PEFT LoRA heads, shared-prefix KV cache forking via DynamicCache, and latent activation hand-offs through inputs_embeds.</p>
+        <ul class="tags">
+          <li>PyTorch</li><li>Qwen2.5</li><li>PEFT / LoRA</li><li>KV Cache</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://github.com/Taiyo0004/Multi-head-Agent" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+
       <article class="project-card" data-category="vision">
-        <span class="project-card__tab">Vision + robotics</span>
-        <img src="assets/projects/placeholder.svg" alt="Screenshot of the autonomous vehicle project">
-        <h3>Autonomous vehicle system</h3>
-        <p>Will update this one soon.</p>
+        <span class="project-card__tab">Vision + DL</span>
+        <h3>On-Device CLIP Image Retrieval</h3>
+        <p>Offline text-to-image search built for phone-class CPUs using ONNX Runtime with selective INT8 quantization—59.7% smaller and 1.74&times; faster on CPU with minimal recall drop.</p>
         <ul class="tags">
-          <li>Python</li><li>C++</li><li>ROS2</li><li>OpenCV</li>
+          <li>PyTorch</li><li>ONNX Runtime</li><li>INT8</li><li>CLIP</li>
         </ul>
         <div class="project-card__links">
-          <a href="#">Code on GitHub</a>
-          <a href="#">Demo video</a>
-        </div>
-      </article>
-      <!-- ...to here. ============================================ -->
-
-      <article class="project-card" data-category="data">
-        <span class="project-card__tab">Data science</span>
-        <img src="assets/projects/placeholder.svg" alt="Chart from the data analysis project">
-        <h3>My first data project</h3>
-        <p>Will update this one soon.</p>
-        <ul class="tags">
-          <li>Python</li><li>Pandas</li><li>SQL</li>
-        </ul>
-        <div class="project-card__links">
-          <a href="#">Code on GitHub</a>
+          <a href="https://github.com/Taiyo0004/On-Device-CLIP-Retrieval" target="_blank" rel="noopener">Code on GitHub</a>
         </div>
       </article>
 
-      <!-- Empty folders -->
-      <article class="project-card project-card--empty" data-category="data">
-        <span class="project-card__tab">Data science</span>
-        <h3>Nothing here</h3>
-        <p>More projects in progress. Check back soon.</p>
+      <article class="project-card" data-category="vision">
+        <span class="project-card__tab">Vision + DL</span>
+        <h3>Mini-CLIP</h3>
+        <p>CLIP-style dual encoder implemented from scratch in PyTorch with zero pretrained backbones: residual CNN image encoder, custom Transformer text encoder, and symmetric InfoNCE loss on Flickr8k.</p>
+        <ul class="tags">
+          <li>PyTorch</li><li>Transformers</li><li>Contrastive Learning</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://github.com/Taiyo0004/Mini-CLIP" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
       </article>
 
-      <article class="project-card project-card--empty" data-category="vision">
-        <span class="project-card__tab">Vision + robotics</span>
-        <h3>Nothing here</h3>
-        <p>More projects in progress. Check back soon.</p>
+      <article class="project-card" data-category="vision">
+        <span class="project-card__tab">Vision + DL</span>
+        <h3>CAW-DETR</h3>
+        <p>Ablation-pruned, class-weighted RF-DETR codebase (0.6668 mAP@50 on 9 driving classes) with a two-regime benchmark comparing YOLO26 detectors against DINOv2 RF-DETR on COCO + BDD100K.</p>
+        <ul class="tags">
+          <li>PyTorch</li><li>RF-DETR</li><li>DINOv2</li><li>BDD100K</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://github.com/Taiyo0004/CAW-DETR" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
       </article>
 
-      <article class="project-card project-card--empty" data-category="games">
-        <span class="project-card__tab">Games</span>
-        <h3>Nothing here</h3>
-        <p>More games in progress. Check back soon.</p>
+      <article class="project-card" data-category="vision">
+        <span class="project-card__tab">Vision + DL</span>
+        <h3>YOLO26-P2CA</h3>
+        <p>Small-object-focused, NMS-free end-to-end object detector built on Ultralytics YOLO26 for NVIDIA Jetson Orin NX, adding a high-resolution stride-4 P2/4 pathway and coordinate attention.</p>
+        <ul class="tags">
+          <li>PyTorch</li><li>YOLO26</li><li>Jetson Orin NX</li><li>ADAS</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://github.com/Taiyo0004/yolo26-p2ca" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
       </article>
+
+      <article class="project-card" data-category="vision">
+        <span class="project-card__tab">Vision + DL</span>
+        <h3>Multi-Task Road Perception (A-YOLOM)</h3>
+        <p>Single-pass multi-task YOLOv8 sharing one backbone across dual necks and heads for joint 17-class road object detection and 3-class lane segmentation with quadratic curve fitting.</p>
+        <ul class="tags">
+          <li>PyTorch</li><li>YOLOv8</li><li>Multi-Task</li><li>OpenCV</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://github.com/Taiyo0004/optimized_multi_head_model" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="llm">
+        <span class="project-card__tab">LLMs + agents</span>
+        <h3>AMAPS</h3>
+        <p>Adversarial Multi-Agent Penetration Testing System coordinating specialized autonomous agents to probe targets, analyze attack surfaces, and report security findings.</p>
+        <ul class="tags">
+          <li>Python</li><li>Multi-Agent</li><li>LLMs</li><li>Security</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://github.com/Taiyo0004/AMAPS" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="llm systems">
+        <span class="project-card__tab">LLMs + tools</span>
+        <h3>Palette</h3>
+        <p>Lightweight, config-driven multi-AI agent framework built for rapidly defining, wiring, and experimenting with multi-agent workflows from a single configuration file.</p>
+        <ul class="tags">
+          <li>Python</li><li>Multi-Agent</li><li>Config-Driven</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://github.com/Taiyo0004/Palette" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="vision systems">
+        <span class="project-card__tab">Tools + systems</span>
+        <h3>objectdetection.live</h3>
+        <p>Web dataset studio for object detection workflows across YOLO, COCO, Pascal VOC, LISA CSV, and KITTI formats with automated data.yaml verification.</p>
+        <ul class="tags">
+          <li>Python</li><li>FastAPI</li><li>CV</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://objectdetection.live" target="_blank" rel="noopener">Live site</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="llm systems">
+        <span class="project-card__tab">LLMs + systems</span>
+        <h3>RAE &mdash; Portfolio LoRA Bot</h3>
+        <p>Custom Qwen2.5-0.5B-Instruct assistant fine-tuned with a PyTorch LoRA loop and loss masking, serving live multi-turn Q&amp;A over FastAPI.</p>
+        <ul class="tags">
+          <li>PyTorch</li><li>PEFT LoRA</li><li>Qwen2.5</li><li>FastAPI</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="https://adityanaidu.work" target="_blank" rel="noopener">Live on this site</a>
+        </div>
+      </article>
+
     </div>
   </main>
 
   <footer class="site-footer">
     <p>Built by Aditya Naidu, 2026</p>
   </footer>
+  <script src="js/chatbot.js?v=beedbff1" defer></script>
 </body>
 </html>

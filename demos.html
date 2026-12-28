@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Demos | Aditya</title>
+  <meta name="description" content="Live interactive AI demos by Aditya Naidu.">
+  <link rel="icon" href="assets/avatar.svg">
+  <link rel="stylesheet" href="css/base.css?v=8daab3c0">
+  <link rel="stylesheet" href="css/layout.css?v=e5af1726">
+  <link rel="stylesheet" href="css/components.css?v=c7db7df8">
+  <link rel="stylesheet" href="css/chatbot.css?v=c618373d">
+  <link rel="stylesheet" href="css/demos.css?v=6cf5e505">
+</head>
+<body data-page="demos">
+
+  <!-- ===== NAV: same block on every page. Only aria-current changes. ===== -->
+  <header class="site-header">
+    <a class="site-logo" href="index.html">aditya</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a class="dymo" style="--tilt:-2deg" href="index.html">home</a></li>
+        <li><a class="dymo" style="--tilt:1deg" href="about.html">about</a></li>
+        <li><a class="dymo" style="--tilt:-1deg" href="projects.html">projects</a></li>
+        <li class="nav-demos" hidden><a class="dymo" style="--tilt:1.5deg" href="demos.html" aria-current="page">demos</a></li>
+        <li><a class="dymo" style="--tilt:2deg" href="art.html">art</a></li>
+        <li><a class="dymo" style="--tilt:-1.5deg" href="links.html">links</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Live Demos</h1>
+    <p class="page-intro">Pick a project card below to try it live.</p>
+
+    <!-- Shown only if someone opens demos.html while demos are offline -->
+    <section class="demo-offline" id="demo-offline" hidden>
+      <h2>Live demos are currently offline</h2>
+      <p>Live demos are temporarily offline right now. You can still browse all my projects and code in the meantime.</p>
+      <a class="dymo" style="--tilt:-1deg" href="projects.html">browse projects</a>
+    </section>
+
+    <!-- Revealed only when demos are live -->
+    <div id="demo-live" hidden>
+
+      <!-- 1. Clickable demo project cards -->
+      <section class="demo-grid" id="demo-grid" aria-label="Available live demos">
+
+        <button type="button" class="demo-tile demo-tile--interactive" data-open-demo="rae">
+          <span class="demo-tile__tab">Live LLM</span>
+          <div class="demo-tile__top">
+            <img class="demo-tile__avatar" src="assets/avatar.svg" alt="" width="42" height="42">
+            <span class="demo-badge demo-badge--live"><span class="pbot-dot" aria-hidden="true"></span>live</span>
+          </div>
+          <h2>RAE &mdash; Portfolio AI</h2>
+          <p>My custom Qwen2.5-0.5B-Instruct assistant fine-tuned with PEFT LoRA and loss masking. Click to open full-screen chat or continue your mini-chat session.</p>
+          <ul class="tags">
+            <li>PyTorch</li><li>PEFT LoRA</li><li>Qwen2.5</li><li>FastAPI</li>
+          </ul>
+          <div class="demo-tile__foot">
+            <span class="demo-tile__cta" id="rae-card-cta">launch demo &rarr;</span>
+          </div>
+        </button>
+
+        <button type="button" class="demo-tile demo-tile--interactive" data-open-demo="yolo26">
+          <span class="demo-tile__tab">Live Vision</span>
+          <div class="demo-tile__top">
+            <span class="demo-tile__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+            </span>
+            <span class="demo-badge demo-badge--live"><span class="pbot-dot" aria-hidden="true"></span>live</span>
+          </div>
+          <h2>YOLO26s-P2CA</h2>
+          <p>Small-object-focused, NMS-free detector with a high-resolution stride-4 P2/4 pathway and coordinate attention. Upload any road or traffic image for live detection.</p>
+          <ul class="tags">
+            <li>PyTorch</li><li>YOLO26</li><li>P2/4 + CA</li><li>FastAPI</li>
+          </ul>
+          <div class="demo-tile__foot">
+            <span class="demo-tile__cta">launch demo &rarr;</span>
+          </div>
+        </button>
+
+      </section>
+
+      <!-- 2. Active demo workspace: RAE -->
+      <section id="demo-view-rae" data-demo-view="rae" hidden aria-label="RAE live chatbot demo">
+        <div class="demo-stage-bar">
+          <button type="button" class="dymo" style="--tilt:-1deg" data-demo-back>&larr; all demos</button>
+        </div>
+
+        <div class="demo-card" id="rae">
+          <div class="demo-card__inner">
+            <header class="demo-card__head">
+              <div class="demo-card__title-wrap">
+                <img class="demo-card__avatar" src="assets/avatar.svg" alt="" width="44" height="44">
+                <div>
+                  <h2 class="demo-card__title">RAE &mdash; Portfolio AI</h2>
+                  <p class="demo-card__sub"><span class="pbot-dot" aria-hidden="true"></span>online &middot; Qwen2.5-0.5B + LoRA</p>
+                </div>
+              </div>
+              <div class="demo-card__meta">
+                <ul class="tags">
+                  <li>PyTorch</li><li>PEFT LoRA</li><li>FastAPI</li>
+                </ul>
+                <button type="button" class="pbot-icon-btn" id="rae-full-reset" title="Reset conversation">reset chat</button>
+              </div>
+            </header>
+
+            <div class="rae-stage" id="rae-full-stage">
+              <div class="pbot-messages" id="rae-full-messages" aria-live="polite"></div>
+              <form class="pbot-form" id="rae-full-form">
+                <textarea
+                  class="pbot-input"
+                  id="rae-full-input"
+                  rows="1"
+                  placeholder="Continue chatting with RAE about my projects, ML stack, or leadership..."
+                  aria-label="Message RAE"
+                  maxlength="1000"
+                ></textarea>
+                <button type="submit" class="pbot-send" id="rae-full-send">send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Active demo workspace: YOLO26s-P2CA -->
+      <section id="demo-view-yolo26" data-demo-view="yolo26" hidden aria-label="YOLO26s-P2CA live object detection demo">
+        <div class="demo-stage-bar">
+          <button type="button" class="dymo" style="--tilt:-1deg" data-demo-back>&larr; all demos</button>
+        </div>
+
+        <div class="demo-card" id="yolo26">
+          <div class="demo-card__inner">
+            <header class="demo-card__head">
+              <div class="demo-card__title-wrap">
+                <span class="demo-tile__icon demo-tile__icon--lg" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+                </span>
+                <div>
+                  <h2 class="demo-card__title">YOLO26s-P2CA</h2>
+                  <p class="demo-card__sub"><span class="pbot-dot" aria-hidden="true"></span>online &middot; Stride-4 P2/4 + Coordinate Attention</p>
+                </div>
+              </div>
+              <div class="demo-card__meta">
+                <ul class="tags">
+                  <li>PyTorch</li><li>YOLO26</li><li>NMS-Free</li>
+                </ul>
+                <a class="pbot-icon-btn" href="https://github.com/Taiyo0004/yolo26-p2ca" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </header>
+
+            <div class="yolo-body">
+              <div class="yolo-classes" aria-label="Supported detection classes">
+                <span class="yolo-classes__label">9 driving classes:</span>
+                <span>pedestrian</span><span>car</span><span>bicycle</span><span>two_wheeler</span><span>cow</span><span>traffic_light</span><span>traffic_light_red</span><span>traffic_light_amber</span><span>traffic_light_green</span>
+              </div>
+
+              <div class="yolo-dropzone" id="yolo-dropzone" role="button" tabindex="0" aria-label="Upload an image for object detection">
+                <input type="file" id="yolo-file" accept="image/*" hidden>
+                <p class="yolo-dropzone__title">Drop a road or traffic image here, or click to upload</p>
+                <p class="yolo-dropzone__hint">Supports JPG, PNG, WebP &middot; or snap a photo with your camera below</p>
+                <p class="yolo-dropzone__file" id="yolo-filename"></p>
+              </div>
+
+              <div class="yolo-controls">
+                <div class="yolo-sliders">
+                  <label class="yolo-slider-wrap" for="yolo-conf">
+                    <span>Confidence: <strong id="yolo-conf-val">0.25</strong></span>
+                    <input type="range" id="yolo-conf" min="0.05" max="0.95" step="0.05" value="0.25">
+                  </label>
+                  <label class="yolo-slider-wrap" for="yolo-iou">
+                    <span>IoU: <strong id="yolo-iou-val">0.45</strong></span>
+                    <input type="range" id="yolo-iou" min="0.10" max="0.95" step="0.05" value="0.45">
+                  </label>
+                </div>
+                <div class="yolo-actions">
+                  <button type="button" class="pbot-icon-btn yolo-cam-trigger" id="yolo-cam-open">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    <span>camera</span>
+                  </button>
+                  <button type="button" class="pbot-icon-btn" id="yolo-clear" hidden>clear</button>
+                  <button type="button" class="dymo" style="--tilt:-1deg" id="yolo-run" disabled>run detection</button>
+                </div>
+              </div>
+
+              <div class="yolo-status" id="yolo-status" hidden aria-live="polite"></div>
+
+              <div class="yolo-counts" id="yolo-counts"></div>
+
+              <div class="yolo-preview-grid" id="yolo-preview-wrap" hidden>
+                <figure class="yolo-figure">
+                  <figcaption>Original</figcaption>
+                  <img id="yolo-orig-img" alt="Uploaded input image">
+                </figure>
+                <figure class="yolo-figure" id="yolo-result-col" hidden>
+                  <figcaption>YOLO26s-P2CA Output</figcaption>
+                  <img id="yolo-result-img" alt="Annotated detection output">
+                </figure>
+              </div>
+
+              <div class="yolo-table-wrap" id="yolo-detections"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Camera photo capture modal -->
+      <div class="yolo-cam-modal" id="yolo-cam-modal" role="dialog" aria-modal="true" aria-label="Take a photo with camera" hidden>
+        <div class="yolo-cam-dialog">
+          <header class="yolo-cam-head">
+            <h3>Take a Photo</h3>
+            <div class="yolo-cam-head__actions">
+              <button type="button" class="pbot-icon-btn yolo-btn-icon" id="yolo-cam-flip" title="Switch front/back camera">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                <span>flip</span>
+              </button>
+              <button type="button" class="pbot-icon-btn pbot-icon-btn--close" id="yolo-cam-close" aria-label="Close camera">&times;</button>
+            </div>
+          </header>
+          <div class="yolo-cam-stage">
+            <video id="yolo-cam-video" autoplay playsinline muted></video>
+            <p class="yolo-cam-msg" id="yolo-cam-msg" hidden></p>
+          </div>
+          <footer class="yolo-cam-foot">
+            <button type="button" class="dymo" style="--tilt:-1deg" id="yolo-cam-snap" disabled>capture photo</button>
+          </footer>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by Aditya Naidu, 2026</p>
+  </footer>
+  <script src="js/chatbot.js?v=beedbff1" defer></script>
+  <script src="js/yolo-demo.js?v=1b1f57e9" defer></script>
+</body>
+</html>
